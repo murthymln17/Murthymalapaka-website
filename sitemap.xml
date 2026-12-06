@@ -20,9 +20,15 @@
   </url>
   <url>
     <loc>https://murthymalapaka.com/insights/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://murthymalapaka.com/insights/open-weights-two-advantages/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://murthymalapaka.com/insights/what-stays-human-is-a-design-decision/</loc>
