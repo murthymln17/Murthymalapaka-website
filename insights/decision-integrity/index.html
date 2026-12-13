@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond Better Models: Engineering for Decision Integrity | Murthy Malapaka</title>
+<meta name="description" content="Smarter models don't by themselves produce more reliable decisions. Decision integrity has to be built into the architecture, independent of any model.">
+<link rel="canonical" href="https://murthymalapaka.com/insights/decision-integrity/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://murthymalapaka.com/insights/decision-integrity/">
+<meta property="og:title" content="Beyond Better Models: Engineering for Decision Integrity | Murthy Malapaka">
+<meta property="og:description" content="Smarter models don't by themselves produce more reliable decisions. Decision integrity has to be built into the architecture, independent of any model.">
+<meta property="og:image" content="https://murthymalapaka.com/assets/images/murthy-profile.jpg">
+<meta property="og:site_name" content="Murthy Malapaka">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Beyond Better Models: Engineering for Decision Integrity | Murthy Malapaka">
+<meta name="twitter:description" content="Smarter models don't by themselves produce more reliable decisions. Decision integrity has to be built into the architecture, independent of any model.">
+<meta name="twitter:image" content="https://murthymalapaka.com/assets/images/murthy-profile.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Beyond Better Models: Engineering for Decision Integrity",
+   "description": "Smarter models don't by themselves produce more reliable decisions. Decision integrity has to be built into the architecture, independent of any model.",
+   "url": "https://murthymalapaka.com/insights/decision-integrity/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://murthymalapaka.com/insights/decision-integrity/"
+   },
+   "image": "https://murthymalapaka.com/assets/images/murthy-profile.jpg",
+   "datePublished": "2026-12-14",
+   "dateModified": "2026-12-14",
+   "author": {
+    "@id": "https://murthymalapaka.com/#person"
+   },
+   "publisher": {
+    "@id": "https://murthymalapaka.com/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://murthymalapaka.com/#person",
+   "name": "Murthy Malapaka",
+   "jobTitle": "Executive Technology Strategist & AI Transformation Leader",
+   "url": "https://murthymalapaka.com",
+   "image": "https://murthymalapaka.com/assets/images/murthy-profile.jpg",
+   "description": "Murthy Malapaka helps enterprise leadership teams replace labor-centric operating models with AI-native ones — turning strategy into operational reality.",
+   "knowsAbout": [
+    "AI-native operating models",
+    "IT operations transformation",
+    "Enterprise AI strategy",
+    "Intelligent automation",
+    "Platform intelligence"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/in/murthymln/",
+    "https://councils.forbes.com/profile/Murthy-Malapaka-Executive-Technology-AI-leader-Murthymalapaka-com/37d0644e-9088-43a1-a051-f20e2c584608"
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/analytics.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="brand"><span class="brand-mark">MM</span> Murthy Malapaka</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/publications/">Publications</a></li>
+      <li><a href="/frameworks/">Frameworks</a></li>
+      <li><a href="/insights/" aria-current="page">Insights</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li class="nav-search-item">
+        <form class="nav-search" action="/search/" method="get" role="search">
+          <input class="nav-search-input" type="search" name="q" placeholder="Search" aria-label="Search the site">
+        </form>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="article-hero">
+    <div class="container">
+      <a href="/insights/" class="back-link">← Insights</a>
+      <span class="tag">Enterprise Intelligence</span>
+      <h1>Beyond Better Models: Engineering for Decision Integrity</h1>
+      <p class="read-time"><time datetime="2026-12-14">14 Dec 2026</time> &middot; 6 min read</p>
+    </div>
+  </div>
+
+  <article class="article-body">
+    <div class="container" style="max-width: 700px;">
+      <p class="lede">This week I was working through a problem with a frontier LLM. It had every advantage: more compute than I&rsquo;ll ever have, a wide view of the context, and the ability to pull the relevant information together in seconds. It came back with a recommendation that was well structured, well argued and confidently stated.</p>
+
+      <p>It was also wrong. It had missed two fairly elementary details that I caught on a single read.</p>
+
+      <p>What interests me is not that the model made a mistake. Every system makes mistakes. What interests me is <em>where</em> the failure sat. The reasoning was fine. The model reasoned well over what it had. The failure was that nothing in the system checked whether what it had was complete, and nothing in the system was designed to notice that the conclusion was wrong.</p>
+
+      <p>That is not a model problem. It is an architecture problem. And I think it challenges an assumption most of the AI industry hasn&rsquo;t questioned.</p>
+
+      <h2>The assumption nobody is questioning</h2>
+
+      <p>The prevailing bet goes like this: as models get more intelligent, the decisions they produce will get more reliable. Bigger context windows, better reasoning benchmarks, longer chains of thought &mdash; and reliability follows.</p>
+
+      <p><strong>Computational superiority does not guarantee decision superiority.</strong> Processing more information faster is not the same as judging well. A model that reasons brilliantly over incomplete or unvalidated intelligence will arrive, brilliantly, at the wrong answer. A better model will often arrive at the wrong answer <em>more persuasively</em>, which is worse.</p>
+
+      <p>I am not arguing that better models are unnecessary. They matter. My argument is narrower and, I think, more useful for anyone putting AI into production: <strong>better models alone are insufficient.</strong> Reliability cannot depend only on the intelligence of whatever is making the recommendation.</p>
+
+      <h2>Reasoning and recognizing are two different capabilities</h2>
+
+      <p>Here is the distinction I think gets lost.</p>
+
+      <p>The ability to reason toward a conclusion and the ability to recognize that a conclusion is wrong are not the same capability. Humans develop both, usually painfully, through experience. The second one is what we call judgment: the instinct that says <em>something here doesn&rsquo;t add up</em> before you can articulate why.</p>
+
+      <p>LLMs are extraordinary at the first. They are not reliably good at the second, and you cannot assume that improving the first improves the second. An intelligent system has to be engineered for both, deliberately and separately.</p>
+
+      <h2>What we actually measured</h2>
+
+      <p>When we evaluated LLMs for our AI-native operations platform, we didn&rsquo;t assess them as one undifferentiated &ldquo;intelligence.&rdquo; We assessed them by function: <strong>reasoning, decision, action and guarantee.</strong></p>
+
+      <p>The guarantee is the part that matters here. It never came from the model. When the platform dispositioned a ticket and acted on it, a second intelligence verified the outcome through the control plane &mdash; the cloud VM, the SDN device, the actual state of the infrastructure. The model proposed; the control plane confirmed. Triage was trusted because the guarantee was architecturally independent of the reasoning.</p>
+
+      <p>We also measured two things most benchmarks don&rsquo;t:</p>
+
+      <ul class="body-list">
+        <li><strong>Consistency.</strong> Does the same use case get the same answer on repeated runs? This was my most important criterion. A system that reasons well but answers differently each time has no integrity, however good any single answer looks.</li>
+        <li><strong>Learning.</strong> When an SME explained <em>why</em> a disposition applied, did that understanding generalize across varied use cases, or did the model just learn to match the words?</li>
+      </ul>
+
+      <p>Learning plus consistency, combined, is what I consider the real killer app. Neither is a property of raw model intelligence. Both are properties of the system you build around it.</p>
+
+      <p>I wrote recently about <a href="/insights/the-restart-that-shouldnt-have-happened/">the restart that shouldn&rsquo;t have happened</a> &mdash; a disposition model recommending a VM restart when the network was the real problem. That is what decision integrity failing looks like in production: a reasonable-sounding action, taken without anything checking whether the reasoning was complete.</p>
+
+      <h2>Intelligence must challenge reasoning, not just feed it</h2>
+
+      <p>Most enterprise AI architectures treat intelligence as fuel. Retrieve the relevant context, put it in front of the model, let it reason. RAG pipelines are built almost entirely around <em>supporting</em> evidence: what is most relevant to the question?</p>
+
+      <p>That is half the job. An architecture built for decision integrity has to bring three things to the reasoning process, not one:</p>
+
+      <ul class="body-list">
+        <li><strong>Supporting evidence</strong> &mdash; what makes this conclusion likely.</li>
+        <li><strong>Contradictory evidence</strong> &mdash; what would make this conclusion wrong, and is any of it present?</li>
+        <li><strong>Missing information</strong> &mdash; what should be known before this decision is made, and isn&rsquo;t?</li>
+      </ul>
+
+      <p>The third is the hardest and the most neglected. A model will rarely tell you what it doesn&rsquo;t know. The system has to know what <em>should</em> be known for a given class of decision &mdash; which is exactly what historical intelligence gives you. If you know from years of past behavior which signals preceded which outcomes, you know which signals must be checked before you act. Absence of a required signal is itself a finding.</p>
+
+      <h2>Model intelligence is not system intelligence</h2>
+
+      <p>This is the architectural principle I&rsquo;d put at the center of any enterprise AI design:</p>
+
+      <p><strong>A system must be capable of detecting errors that its underlying models fail to recognize.</strong></p>
+
+      <p>That means the components that check a decision cannot be the same component that made it. It means independent signals &mdash; the control plane, telemetry, historical patterns, business KPIs &mdash; are wired in as checks, not just as context. It means human assist is designed into the harness, with the system returning values like confidence and probability that let an SME see <em>how</em> the decision was reached and correct the why, not just the what.</p>
+
+      <p>And it means one more thing that is easy to miss: <strong>the validation mechanisms themselves must be designed with the possibility of failure in mind.</strong> A validator is also a system. It can also miss things. If your integrity layer is a second LLM asked &ldquo;is this right?&rdquo;, you have added a second opinion, not a guarantee. Guarantees come from verification against reality &mdash; the state of the infrastructure, the outcome of the transaction, the measured KPI &mdash; not from more reasoning about reasoning.</p>
+
+      <h2>Decision integrity as an architectural objective</h2>
+
+      <p>Put together, the principle is this: <strong>decision integrity must be an architectural objective, not an emergent hope.</strong></p>
+
+      <p>It does not depend on which LLM you choose, which stack you run, or which domain you operate in. It applies whether the decision is a VM restart, a claims disposition, a production schedule change or a release approval. Swap the model and the integrity architecture should still hold. If it doesn&rsquo;t, you didn&rsquo;t have one.</p>
+
+      <p>For leaders putting agents into production, the questions worth asking are simple:</p>
+
+      <ul class="body-list">
+        <li><strong>When the model is wrong, what in our architecture notices &mdash; and how quickly?</strong></li>
+        <li><strong>Which of our checks are independent of the reasoning, and which are just more reasoning?</strong></li>
+        <li><strong>Does the same input get the same decision every time?</strong></li>
+        <li><strong>For each class of decision, do we know what information <em>must</em> be present before we act?</strong></li>
+      </ul>
+
+      <p>If those questions don&rsquo;t have clear answers, upgrading to the next frontier model will not supply them.</p>
+
+      <h2>The real measure</h2>
+
+      <p>I&rsquo;ve spent the last decade arguing for predict, prevent and eliminate over detect and recover. Decision integrity is the same principle applied to AI itself. We should not be satisfied with systems that can explain their wrong decisions well after the fact. We should be building systems that stop them before they are made.</p>
+
+      <p>The ultimate measure of an intelligent system is not only its ability to arrive at the right decision, but its ability to prevent the wrong one.</p>
+
+      <p><em>This article is part of the Enterprise Intelligence series &mdash; on building intelligence into every enterprise app, process, data organization and infrastructure layer so it drives peak business performance.</em></p>
+    </div>
+  </article>
+
+  <section class="section-alt">
+    <div class="container" style="max-width: 700px;">
+      <div class="section-head reveal">
+        <span class="eyebrow">Related Publications</span>
+        <h2>Related reading</h2>
+      </div>
+      <ul class="pub-list reveal">
+        <li>
+          <a href="/insights/the-restart-that-shouldnt-have-happened/">The Restart That Shouldn&rsquo;t Have Happened</a>
+          <p>Decision models don't explain their answers. In enterprise operations, the fix isn't better prompts. It's training the why, verifying state before deciding, and a harness that lets humans see what a decision rested on.</p>
+        </li>
+        <li>
+          <a href="/insights/intelligence-has-to-earn-the-name/">Intelligence Has to Earn the Name</a>
+          <p>Intelligence implies purpose &mdash; solving a problem humans can&rsquo;t solve in time, at consistent quality, or at scale. From business intelligence to AI coding, we keep attaching the word to tools that never stated the problem.</p>
+        </li>
+        <li>
+          <a href="/insights/human-assurance-it-operations/">What Autonomous Vehicle Remote Assist Teaches Us About Human Assurance in IT Operations</a>
+          <p>An Operational Design Domain defines where a system is trusted to act alone. Remote assist defines what happens at the edge of it — a human resolving one focused question, not taking over the wheel.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <span class="copyright">&copy; <span data-year></span> Murthy Malapaka. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="mailto:murthymln17@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/murthymln/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
